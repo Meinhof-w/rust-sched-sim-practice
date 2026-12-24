@@ -1,0 +1,28 @@
+{
+    //通过右下角Add Configuration可一键生成configurations
+    //配置文件的 schema 版本号，VS Code 要求写死这一项，不是扩展版本，别改成别的数
+    "version": "0.2.0",
+    "configurations": [
+        //数组
+        {
+            //一个文件可以放多套调试方案，F5 时在左上角下拉框里选 `name`
+            "name": "Launch rust-sched-sim-practice",
+            //调试器类型，由CodeLLDB扩展（`vadimcn.vscode-lldb`）注册；没装这个扩展会报 “debug type 'lldb' is not supported”
+            "type": "lldb",
+            //启动一个新进程；另一种是 `attach`，附加到已经在跑的进程（填 `processId`）
+            "request": "launch",
+            //旧写法：workspaceroot官方文档标注已弃用，但是仍能使用不推荐，适用于早先单文件夹工作区根目录绝对路径写法，
+            // 新版写法：workspaceFolder是新版推荐的写法，适用于多文件夹工作区根目录绝对路径写法。
+            //"program": "${workspaceRoot}/target/debug/rust-sched-sim-practice",
+            //真正要调试的可执行文件，是 `cargo build` 的默认产物路径，注意替换为你的实际路径。
+            "program": "${workspaceFolder}/target/debug/rust-sched-sim-practice.exe",
+            //传给程序的命令行参数，例如 `["--seed", "42"]`，等价于在终端敲 `sched-sim.exe --seed 42`
+            "args": [],
+            //进程的工作目录。程序里所有相对路径（读配置、写日志）都以它为基准，不是以 exe 所在目录为基准
+            "cwd": "${workspaceFolder}",
+            //告诉 CodeLLDB 按 Rust 的规则做变量展示和栈帧解析，比如让 `Vec`、`String` 显示成可读内容，而不是裸指针
+            "sourceLanguages": ["rust"]
+        }
+    ]
+}
+
